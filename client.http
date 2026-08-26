@@ -1,0 +1,87 @@
+### Suite de Testes - API do Food Truck
+### Use a extensão "REST Client" do VS Code para executar cada bloco
+### (clique em "Send Request" que aparece acima de cada requisição).
+
+@baseUrl = http://localhost:3000
+
+###############################################
+# CENÁRIOS DE SUCESSO
+###############################################
+
+### 1. [SUCESSO] Criar um prato (POST) - deve retornar 201
+POST {{baseUrl}}/api/pratos
+Content-Type: application/json
+
+{
+  "nome": "  X-Salada  ",
+  "preco": 24.90,
+  "categoria": "lanche",
+  "disponivel": true
+}
+
+### 2. [SUCESSO] Listar todos os pratos (GET) - deve retornar 200
+GET {{baseUrl}}/api/pratos
+
+### 2.1 [SUCESSO] Listar pratos filtrando por nome (GET com ?search=) - deve retornar 200
+GET {{baseUrl}}/api/pratos?search=salada
+
+### 3. [SUCESSO] Atualizar totalmente um prato (PUT) - deve retornar 200
+### Ajuste o :id abaixo para um id válido retornado no passo 1
+PUT {{baseUrl}}/api/pratos/1
+Content-Type: application/json
+
+{
+  "nome": "X-Salada Especial",
+  "preco": 27.50,
+  "categoria": "lanche",
+  "disponivel": true
+}
+
+### 3.1 [SUCESSO] Atualizar parcialmente um prato (PATCH) - deve retornar 200
+PATCH {{baseUrl}}/api/pratos/1
+Content-Type: application/json
+
+{
+  "disponivel": false
+}
+
+###############################################
+# CENÁRIOS DE ERRO
+###############################################
+
+### 4. [ERRO] Criar prato com nome em branco - deve retornar 400
+POST {{baseUrl}}/api/pratos
+Content-Type: application/json
+
+{
+  "nome": "   ",
+  "preco": 15.00,
+  "categoria": "bebida"
+}
+
+### 5. [ERRO] Criar prato com preço negativo/zero - deve retornar 400
+POST {{baseUrl}}/api/pratos
+Content-Type: application/json
+
+{
+  "nome": "Suco de Laranja",
+  "preco": 0,
+  "categoria": "bebida"
+}
+
+### 6. [ERRO] Atualizar prato com ID inexistente - deve retornar 404
+PUT {{baseUrl}}/api/pratos/9999
+Content-Type: application/json
+
+{
+  "nome": "Prato Fantasma",
+  "preco": 10.00,
+  "categoria": "sobremesa",
+  "disponivel": true
+}
+
+### 7. [ERRO] Enviar texto no lugar de ID numérico (DELETE) - deve retornar 400
+DELETE {{baseUrl}}/api/pratos/abc
+
+### 8. [ERRO] Remover prato com ID inexistente - deve retornar 404
+DELETE {{baseUrl}}/api/pratos/9999
